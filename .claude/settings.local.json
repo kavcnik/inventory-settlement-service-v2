@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mvn clean:*)",
+      "Read(//c//**)",
+      "Bash(/dev/null -name mvn.cmd -o -name mvn)"
+    ]
+  }
+}

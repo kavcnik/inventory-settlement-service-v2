@@ -104,15 +104,12 @@ public class DiscountService {
     }
 
     private boolean isTuesdayInEastern() {
-        // BUG: Uses system default timezone, not America/New_York
-        Calendar now = Calendar.getInstance();
+        TimeZone eastern = TimeZone.getTimeZone("America/New_York");
+        Calendar now = Calendar.getInstance(eastern);
 
-        // BUG HINT: Calendar.TUESDAY == 3 in Java.
-        // The developer who wrote this tested on a machine set to
-        // Eastern time — it worked there but fails on UTC servers.
         int dayOfWeek = now.get(Calendar.DAY_OF_WEEK);
 
-        LOG.fine("Current day of week (system TZ): " + dayOfWeek
+        LOG.fine("Current day of week (America/New_York): " + dayOfWeek
                 + " (TUESDAY=" + Calendar.TUESDAY + ")");
 
         return dayOfWeek == Calendar.TUESDAY;

@@ -11,9 +11,17 @@ import java.util.Set;
 @Table(name = "products")
 @NamedQueries({
     @NamedQuery(name = "Product.findAll",
-                query = "SELECT p FROM Product p"),
+                query = "SELECT DISTINCT p FROM Product p"),
+    @NamedQuery(name = "Product.findAllWithVariants",
+                query = "SELECT DISTINCT p FROM Product p LEFT JOIN FETCH p.variants"),
+    @NamedQuery(name = "Product.findAllWithReviews",
+                query = "SELECT DISTINCT p FROM Product p LEFT JOIN FETCH p.reviews"),
     @NamedQuery(name = "Product.findBySku",
-                query = "SELECT p FROM Product p WHERE p.sku = :sku")
+                query = "SELECT p FROM Product p WHERE p.sku = :sku"),
+    @NamedQuery(name = "Product.findBySkuWithVariants",
+                query = "SELECT p FROM Product p LEFT JOIN FETCH p.variants WHERE p.sku = :sku"),
+    @NamedQuery(name = "Product.findBySkuWithReviews",
+                query = "SELECT p FROM Product p LEFT JOIN FETCH p.reviews WHERE p.sku = :sku")
 })
 public class Product {
 
@@ -36,10 +44,10 @@ public class Product {
     @Column(name = "flash_sale_active", nullable = false)
     private boolean flashSaleActive;
 
-    @OneToMany(mappedBy = "product", fetch = FetchType.EAGER, cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "product", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     private List<ProductVariant> variants = new ArrayList<>();
 
-    @OneToMany(mappedBy = "product", fetch = FetchType.EAGER, cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "product", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     private Set<ProductReview> reviews = new HashSet<>();
 
     @Version
